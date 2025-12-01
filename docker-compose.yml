@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    container_name: fast-api-test
+    restart: always
+    env_file:
+      - .env
+    networks:
+      - dokploy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.fast-api-test.rule=Host(`testwhisper.notepoint.cloud`)"
+      - "traefik.http.routers.fast-api-test.entrypoints=websecure"
+      - "traefik.http.routers.fast-api-test.tls.certresolver=letsencrypt"
+      - "traefik.http.services.fast-api-test.loadbalancer.server.port=5654"
+
+networks:
+  dokploy-network:
+    external: true

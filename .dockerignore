@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+env/
+.vscode/
+.git/
+.gitignore
+README.md
+docker-compose.yml # If you don't need it inside the image
+*.log
